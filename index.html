@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBAN Bilgileri</title>
+<style>
+  :root{
+    --ink:#161d4a; --muted:#59618a; --line:#d9d9ee; --bg:#ffffff; --accent:#161d4a;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;
+  }
+  main{max-width:480px;margin:0 auto;padding:56px 20px 40px}
+  .head{display:flex;align-items:center;gap:12px;margin-bottom:44px}
+  .head svg{width:34px;height:34px;color:var(--accent)}
+  .head h1{font-size:1.5rem;margin:0;letter-spacing:-.01em}
+  .head .who{margin-left:auto;font-size:1.3rem;font-weight:700;white-space:nowrap}
+  h2{font-size:1.1rem;margin:28px 6px 10px}
+  .card{
+    display:flex;align-items:center;gap:14px;width:100%;
+    border:1.5px solid var(--line);border-radius:28px;padding:18px 18px 18px 20px;
+    background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;
+    box-shadow:0 6px 18px rgba(40,50,120,.08);transition:transform .08s ease;
+  }
+  .card:active{transform:scale(.98)}
+  .card .ico{width:26px;height:26px;color:var(--muted);flex:none;padding-right:14px;border-right:1.5px solid var(--line);box-sizing:content-box}
+  .card .val{flex:1;font-size:1.15rem;line-height:1.5;word-break:break-word}
+  .card .copy{width:26px;height:26px;color:var(--muted);flex:none}
+  .note{margin:28px 6px 0;color:var(--muted);font-size:.85rem;line-height:1.5}
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;
+    background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;
+    transition:all .2s ease;pointer-events:none;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg>
+    <h1>Ödeme Bilgileri</h1>
+    <span class="who">Onur Ertaş</span>
+  </div>
+
+  <h2>IBAN</h2>
+  <button class="card" data-copy="TR720015700000000204801906" aria-label="IBAN'ı kopyala">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg>
+    <span class="val">TR72 0015 7000 0000 0204 8019 06</span>
+    <svg class="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M15 9V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h3"/></svg>
+  </button>
+
+  <h2>Ad Soyad</h2>
+  <button class="card" data-copy="Onur Ertaş" aria-label="Adı kopyala">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+    <span class="val">Onur Ertaş</span>
+    <svg class="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M15 9V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h3"/></svg>
+  </button>
+
+  <p class="note">Kopyalamak için kutulara dokunun.</p>
+</main>
+<div class="toast" id="toast">Kopyalandı</div>
+<script>
+  const toast = document.getElementById('toast');
+  let t;
+  function show(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(t); t = setTimeout(()=>toast.classList.remove('show'), 1400);
+  }
+  async function copy(text){
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch(_){}
+      ta.remove(); return ok;
+    }
+  }
+  document.querySelectorAll('[data-copy]').forEach(b=>{
+    b.addEventListener('click', async ()=>{
+      show(await copy(b.dataset.copy) ? 'Kopyalandı' : 'Kopyalanamadı');
+    });
+  });
+</script>
+</body>
+</html>
